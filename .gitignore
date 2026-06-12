@@ -1,0 +1,6 @@
+# Backups y temporales (no versionar)
+*.bak
+*.bak2
+.pre-rebuild-bak/
+.DS_Store
+.netlify/

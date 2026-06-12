@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RoomBeast — El marketplace B2B de hoteles para agencias en LATAM</title>
+<meta name="description" content="Cotiza tarifas mayoristas de 12,000+ hoteles en LATAM sin escribirle a cada hotel. RoomBeast automatiza tu workflow de reservas B2B." />
+<link rel="icon" type="image/png" href="./assets/img/octopus-fav.png" />
+<link rel="shortcut icon" href="./assets/img/octopus-fav.png" />
+<link rel="apple-touch-icon" href="./assets/img/octopus-fav.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #FAFAF7;
+    --bg-dark: #0F1419;
+    --text: #0F1419;
+    --text-soft: #4A5159;
+    --text-mute: #8B919A;
+    --border: #E8E6E0;
+    --brand-orange: #F68524;
+    --brand-red: #C12027;
+    --brand-grad: linear-gradient(135deg, #F68524 0%, #C12027 100%);
+    --brand-grad-soft: linear-gradient(135deg, rgba(246,133,36,0.08) 0%, rgba(193,32,39,0.08) 100%);
+    --radius: 16px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(15,20,25,0.04);
+    --shadow-md: 0 4px 20px rgba(15,20,25,0.06);
+    --shadow-lg: 0 20px 60px rgba(15,20,25,0.10);
+    --max: 1200px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    font-size: 16px;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  /* ===== NAVBAR ===== */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav__inner {
+    max-width: var(--max); margin: 0 auto;
+    padding: 18px 24px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 40px;
+  }
+  .nav__logo img { height: 44px; transition: height 0.2s; }
+  .nav__links {
+    display: flex; align-items: center; gap: 6px;
+    list-style: none;
+  }
+  .nav__links a {
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 15px; font-weight: 500; color: var(--text-soft);
+    transition: all 0.15s;
+  }
+  .nav__links a:hover { color: var(--text); background: var(--bg-soft); }
+  .nav__cta {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 22px; border-radius: 999px;
+    font-size: 15px; font-weight: 600;
+    transition: all 0.15s;
+    white-space: nowrap; gap: 6px;
+  }
+  .btn--ghost { color: var(--text); }
+  .btn--ghost:hover { background: var(--bg-soft); }
+  .btn--primary {
+    background: var(--brand-grad);
+    color: white;
+    box-shadow: 0 4px 14px rgba(246,133,36,0.30);
+  }
+  .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(246,133,36,0.40); }
+  .btn--outline {
+    border: 1.5px solid var(--border); color: var(--text);
+    background: white;
+  }
+  .btn--outline:hover { border-color: var(--text); }
+  .btn--lg { padding: 14px 28px; font-size: 15px; }
+  .nav__burger { display: none; padding: 8px; }
+  .nav__burger span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; transition: 0.2s; border-radius: 2px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 96px 24px 80px;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(246,133,36,0.08), transparent 60%), var(--bg);
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: var(--brand-grad);
+    border-radius: 50%; opacity: 0.06;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .hero__inner {
+    max-width: var(--max); margin: 0 auto;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .hero__badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--brand-grad-soft);
+    color: var(--brand-red);
+    font-size: 13px; font-weight: 600;
+    margin-bottom: 24px;
+    border: 1px solid rgba(193,32,39,0.15);
+  }
+  .hero__badge .dot { width: 6px; height: 6px; background: var(--brand-orange); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin-bottom: 20px;
+    max-width: 900px; margin-left: auto; margin-right: auto;
+  }
+  .hero h1 .grad {
+    background: var(--brand-grad);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero__sub {
+    font-size: clamp(17px, 2vw, 21px);
+    color: var(--text-soft);
+    max-width: 680px; margin: 0 auto 36px;
+    line-height: 1.5;
+  }
+  .hero__ctas {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .hero__trust {
+    font-size: 13px; color: var(--text-mute);
+    margin-bottom: 64px;
+  }
+  .hero__stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 720px; margin: 0 auto;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .stat__num {
+    font-size: clamp(24px, 3vw, 32px); font-weight: 800;
+    letter-spacing: -0.02em;
+    background: var(--brand-grad);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat__label {
+    font-size: 13px; color: var(--text-mute);
+    margin-top: 4px;
+  }
+
+  /* ===== SECTION BASE ===== */
+  .sec {
+    padding: 96px 24px;
+  }
+  .sec__inner { max-width: var(--max); margin: 0 auto; }
+  .sec__head {
+    text-align: center; max-width: 720px; margin: 0 auto 64px;
+  }
+  .sec__eyebrow {
+    display: inline-block;
+    font-size: 13px; font-weight: 700;
+    color: var(--brand-orange);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .sec__title {
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.1; letter-spacing: -0.02em;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .sec__sub {
+    font-size: 18px; color: var(--text-soft);
+    line-height: 1.5;
+  }
+
+  /* ===== PROBLEM / SOLUTION ===== */
+  .compare {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px; max-width: 980px; margin: 0 auto;
+  }
+  .compare__card {
+    padding: 32px; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: white;
+  }
+  .compare__card--bad { background: var(--bg-soft); }
+  .compare__card--good {
+    background: white;
+    box-shadow: var(--shadow-md);
+    border-color: rgba(246,133,36,0.20);
+    position: relative;
+  }
+  .compare__card--good::before {
+    content: 'RoomBeast'; position: absolute; top: -10px; right: 24px;
+    background: var(--brand-grad); color: white;
+    font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .compare__label {
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    color: var(--text-mute); letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+  .compare h3 {
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 20px; line-height: 1.2;
+  }
+  .compare ul { list-style: none; }
+  .compare li {
+    padding: 10px 0 10px 28px; position: relative;
+    font-size: 15px; color: var(--text-soft); line-height: 1.45;
+    border-top: 1px solid var(--border);
+  }
+  .compare li:first-child { border-top: none; }
+  .compare li::before {
+    content: ''; position: absolute; left: 0; top: 14px;
+    width: 18px; height: 18px; border-radius: 50%;
+  }
+  .compare__card--bad li::before {
+    background: #FEE; color: #B12;
+    content: '✕'; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #B12;
+    width: 18px; height: 18px;
+  }
+  .compare__card--good li::before {
+    background: var(--brand-grad);
+    content: '✓'; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: white;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .step {
+    position: relative;
+    padding: 32px 28px;
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .step:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .step__num {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--brand-grad);
+    color: white; font-weight: 800; font-size: 18px;
+    margin-bottom: 20px;
+  }
+  .step h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+  .step p { font-size: 15px; color: var(--text-soft); line-height: 1.5; }
+
+  /* ===== FEATURES ===== */
+  .features {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .feat {
+    padding: 28px; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: white;
+    transition: all 0.2s;
+  }
+  .feat:hover { border-color: rgba(246,133,36,0.30); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  .feat__icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--brand-grad-soft);
+    color: var(--brand-red);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+  .feat h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .feat p { font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+
+  /* ===== AUDIENCES ===== */
+  .audiences {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .aud {
+    padding: 28px; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: white;
+    transition: all 0.2s;
+    text-decoration: none; color: inherit;
+    display: block;
+  }
+  .aud:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--brand-orange);
+  }
+  .aud__label {
+    font-size: 12px; font-weight: 700;
+    color: var(--brand-orange);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .aud h4 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .aud p { font-size: 14px; color: var(--text-soft); line-height: 1.45; margin-bottom: 16px; }
+  .aud__arrow { color: var(--brand-orange); font-weight: 600; font-size: 14px; }
+
+  /* ===== NUMBERS BAND ===== */
+  .numbers {
+    padding: 80px 24px;
+    background: var(--bg-dark);
+    color: white;
+  }
+  .numbers__inner {
+    max-width: var(--max); margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+  .num__big {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: var(--brand-grad);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .num__label { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+
+  /* ===== PRICING ===== */
+  .pricing {
+    padding: 96px 24px;
+    background: var(--bg-soft);
+  }
+  .pricing__inner { max-width: var(--max); margin: 0 auto; }
+  .pricing__grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-bottom: 56px;
+  }
+  .plan {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    display: flex; flex-direction: column;
+    transition: all 0.2s;
+  }
+  .plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .plan--popular {
+    border: 2px solid var(--brand-orange);
+    box-shadow: 0 12px 32px rgba(246,133,36,0.18);
+    transform: scale(1.03);
+    position: relative; z-index: 2;
+  }
+  .plan--popular:hover { transform: scale(1.03) translateY(-4px); }
+  .plan--enterprise {
+    background: var(--bg-dark);
+    color: white;
+    border-color: transparent;
+  }
+  .plan--enterprise .plan__price { color: white; }
+  .plan--enterprise .plan__desc { color: rgba(255,255,255,0.7); }
+  .plan--enterprise .plan__feat { color: rgba(255,255,255,0.85); }
+  .plan--enterprise .plan__feat::before { background: var(--brand-grad); color: white; }
+  .plan__badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--brand-grad);
+    color: white; font-size: 11px; font-weight: 700;
+    padding: 4px 12px; border-radius: 999px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .plan__name {
+    font-size: 12px; font-weight: 700;
+    color: var(--brand-orange);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .plan--popular .plan__name { color: var(--brand-red); }
+  .plan--enterprise .plan__name { color: #FFD700; }
+  .plan__price {
+    font-size: 30px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1; margin-bottom: 4px;
+  }
+  .plan__price small { font-size: 14px; font-weight: 500; color: var(--text-mute); }
+  .plan__volume {
+    font-size: 12px; color: var(--text-mute);
+    margin-bottom: 14px;
+  }
+  .plan--enterprise .plan__volume { color: rgba(255,255,255,0.6); }
+  .plan__desc {
+    font-size: 13px; color: var(--text-soft);
+    line-height: 1.45; margin-bottom: 18px;
+  }
+  .plan__features {
+    list-style: none; padding: 16px 0 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+    flex: 1;
+  }
+  .plan--enterprise .plan__features { border-top-color: rgba(255,255,255,0.12); }
+  .plan__feat {
+    padding: 6px 0 6px 22px; position: relative;
+    font-size: 13px; line-height: 1.4; color: var(--text-soft);
+  }
+  .plan__feat::before {
+    content: '✓'; position: absolute; left: 0; top: 5px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--brand-grad-soft); color: var(--brand-red);
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .plan__cta {
+    display: block; text-align: center;
+    padding: 10px; border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+    background: white; border: 1.5px solid var(--border);
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .plan__cta:hover { border-color: var(--text); }
+  .plan--popular .plan__cta {
+    background: var(--brand-grad); color: white; border: none;
+  }
+  .plan--enterprise .plan__cta {
+    background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);
+  }
+  .plan--enterprise .plan__cta:hover { background: rgba(255,255,255,0.2); border-color: white; }
+
+  /* Cotizador embed */
+  .cotizador-block {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+  }
+  .cotizador-block h3 {
+    font-size: 24px; font-weight: 800; letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .cotizador-block p {
+    color: var(--text-soft); font-size: 16px; margin-bottom: 20px;
+  }
+  .cotizador-frame {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    background: #fafafa;
+    min-height: 720px;
+    margin-bottom: 16px;
+  }
+  .cotizador-fallback {
+    font-size: 13px; color: var(--text-mute);
+  }
+  @media (max-width: 900px) {
+    .pricing__grid { grid-template-columns: 1fr; gap: 24px; }
+    .plan--popular { transform: none; }
+    .plan--popular:hover { transform: translateY(-4px); }
+    .cotizador-frame { min-height: 800px; }
+  }
+  @media (min-width: 901px) and (max-width: 1100px) {
+    .pricing__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ===== FAQ ===== */
+  .faq__list { max-width: 760px; margin: 0 auto; }
+  .faq__item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq__q {
+    width: 100%;
+    padding: 24px 0;
+    text-align: left;
+    font-size: 17px; font-weight: 600;
+    color: var(--text);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px;
+  }
+  .faq__q span:last-child {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .faq__item.open .faq__q span:last-child { background: var(--brand-grad); color: white; transform: rotate(45deg); }
+  .faq__a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    color: var(--text-soft); font-size: 15px; line-height: 1.6;
+  }
+  .faq__item.open .faq__a { max-height: 400px; padding: 0 0 24px; }
+
+  /* ===== FINAL CTA ===== */
+  .final {
+    padding: 96px 24px;
+    text-align: center;
+    background: linear-gradient(135deg, #1a0d05, #2a0e0c);
+    color: white;
+    position: relative; overflow: hidden;
+  }
+  .final::before {
+    content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: var(--brand-grad);
+    border-radius: 50%; filter: blur(120px); opacity: 0.25;
+    pointer-events: none;
+  }
+  .final__inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+  .final h2 {
+    font-size: clamp(32px, 5vw, 52px); font-weight: 800;
+    letter-spacing: -0.02em; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .final p { font-size: 18px; color: rgba(255,255,255,0.7); margin-bottom: 32px; }
+  .final .btn--outline { background: transparent; color: white; border-color: rgba(255,255,255,0.25); }
+  .final .btn--outline:hover { border-color: white; background: rgba(255,255,255,0.05); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 64px 24px 32px;
+  }
+  .footer__inner {
+    max-width: var(--max); margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer__brand img { height: 32px; margin-bottom: 16px; filter: brightness(0) invert(1); }
+  .footer__brand p { font-size: 14px; line-height: 1.6; max-width: 320px; }
+  .footer h5 { font-size: 13px; font-weight: 700; color: white; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .footer ul { list-style: none; }
+  .footer ul li { margin-bottom: 10px; }
+  .footer ul a { font-size: 14px; color: rgba(255,255,255,0.6); transition: 0.15s; }
+  .footer ul a:hover { color: white; }
+  .footer__bottom {
+    max-width: var(--max); margin: 32px auto 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  .mobile-menu { display: none; }
+  @media (max-width: 900px) {
+    .nav__inner { justify-content: space-between; gap: 16px; padding: 14px 20px; }
+    .nav__logo img { height: 36px; }
+    .nav__links { display: none; }
+    .nav__burger { display: block; }
+    .nav__cta .btn:not(.nav__burger):not(.btn--primary) { display: none; }
+    .mobile-menu {
+      display: block;
+      position: fixed; inset: 64px 0 0; background: white;
+      padding: 32px 24px; transform: translateX(100%); transition: transform 0.3s;
+      z-index: 99; overflow-y: auto;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu ul { list-style: none; }
+    .mobile-menu li { border-bottom: 1px solid var(--border); }
+    .mobile-menu a { display: block; padding: 18px 0; font-size: 18px; font-weight: 500; }
+    .mobile-menu .btn { margin-top: 24px; width: 100%; }
+    body.menu-open { overflow: hidden; }
+    .nav__burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav__burger.open span:nth-child(2) { opacity: 0; }
+    .nav__burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .hero { padding: 64px 20px 56px; }
+    .hero__stats { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .sec { padding: 64px 20px; }
+    .compare { grid-template-columns: 1fr; }
+    .steps, .features, .audiences { grid-template-columns: 1fr; }
+    .features { grid-template-columns: 1fr; }
+    .numbers { padding: 56px 20px; }
+    .numbers__inner { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+    .footer__inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer__bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .final { padding: 64px 20px; }
+  }
+  @media (min-width: 901px) and (max-width: 1100px) {
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .audiences { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ===== PROBLEM / SOLUTION DIAGRAMS ===== */
+  .ps {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 1240px; margin: 0 auto;
+  }
+  .ps__card {
+    background: white; border-radius: var(--radius);
+    padding: 28px 24px 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .ps__card--bad { background: #f7f5f0; }
+  .ps__card--good { background: white; border-color: rgba(246,133,36,0.25); box-shadow: var(--shadow-md); }
+  .ps__card--good::after {
+    content: 'RoomBeast'; position: absolute; top: 16px; right: 20px;
+    background: var(--brand-grad); color: white;
+    font-size: 11px; font-weight: 700;
+    padding: 4px 12px; border-radius: 999px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .ps__title {
+    text-align: center; font-size: 22px; font-weight: 800;
+    letter-spacing: 0.05em; margin-bottom: 8px;
+    color: var(--text);
+  }
+  .ps__card--bad .ps__title { color: #8B919A; }
+  .ps__sub {
+    text-align: center; font-size: 13px; color: var(--text-soft);
+    margin-bottom: 20px;
+  }
+  .ps__svg { width: 100%; height: auto; display: block; }
+  .ps__card { cursor: zoom-in; transition: transform 0.2s, box-shadow 0.2s; }
+  .ps__card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .ps__card--good:hover { box-shadow: var(--shadow-lg); }
+  .ps__zoom-hint {
+    position: absolute; top: 16px; left: 20px;
+    width: 32px; height: 32px; border-radius: 999px;
+    background: rgba(15,20,25,0.06);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-soft);
+    opacity: 0; transform: scale(0.85); transition: all 0.2s;
+    pointer-events: none;
+  }
+  .ps__card:hover .ps__zoom-hint { opacity: 1; transform: scale(1); }
+  .ps__zoom-hint svg { width: 16px; height: 16px; }
+
+  /* MODAL */
+  .ps-modal {
+    position: fixed; inset: 0;
+    background: rgba(15,20,25,0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 1000;
+    padding: 24px;
+    animation: psm-in 0.2s ease;
+  }
+  .ps-modal.open { display: flex; }
+  @keyframes psm-in {
+    from { opacity: 0; backdrop-filter: blur(0px); }
+    to { opacity: 1; backdrop-filter: blur(8px); }
+  }
+  .ps-modal__inner {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 1100px; width: 100%;
+    max-height: 92vh; overflow-y: auto;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    animation: psm-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes psm-pop {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .ps-modal__close {
+    position: absolute; top: 16px; right: 16px;
+    width: 40px; height: 40px; border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 400;
+    transition: all 0.15s; cursor: pointer;
+    border: none;
+  }
+  .ps-modal__close:hover { background: var(--text); color: white; transform: rotate(90deg); }
+  .ps-modal__title {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.01em;
+    text-align: center; margin-bottom: 8px;
+  }
+  .ps-modal__sub {
+    text-align: center; color: var(--text-soft); font-size: 16px;
+    margin-bottom: 28px; max-width: 640px; margin-left: auto; margin-right: auto;
+  }
+  .ps-modal__svg-wrap { max-width: 100%; }
+  .ps-modal__svg-wrap svg { width: 100%; height: auto; max-height: 70vh; }
+
+  @media (max-width: 1100px) {
+    .ps { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (max-width: 600px) {
+    .ps-modal__inner { padding: 24px 16px; }
+    .ps-modal__title { font-size: 22px; }
+  }
+
+  /* ===== ECOSYSTEM ===== */
+  .ecosystem {
+    padding: 80px 24px 64px;
+    text-align: center;
+    background: var(--bg);
+    position: relative; overflow: hidden;
+  }
+  .ecosystem::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(246,133,36,0.10), transparent 60%);
+    pointer-events: none;
+  }
+  .ecosystem__inner { max-width: var(--max); margin: 0 auto; position: relative; z-index: 1; }
+  .ecosystem__head { max-width: 720px; margin: 0 auto 32px; }
+  .ecosystem__title {
+    font-size: clamp(26px, 4vw, 40px); font-weight: 800;
+    letter-spacing: -0.02em; line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .ecosystem__sub {
+    font-size: 17px; color: var(--text-soft);
+    line-height: 1.5;
+  }
+  .ecosystem__img {
+    max-width: 560px; width: 100%;
+    margin: 0 auto;
+    filter: drop-shadow(0 24px 40px rgba(246,133,36,0.14));
+  }
+  @media (max-width: 768px) {
+    .ecosystem { padding: 56px 20px 40px; }
+    .ecosystem__img { max-width: 90%; }
+  }
+
+  /* ===== BENEFITS ===== */
+  .benefits {
+    padding: 80px 24px;
+    background: var(--bg-soft);
+  }
+  .benefits__inner { max-width: var(--max); margin: 0 auto; }
+  .benefits__head {
+    text-align: center; max-width: 720px; margin: 0 auto 48px;
+  }
+  .benefits__grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .benefit {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    text-align: left;
+    transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .benefit::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--brand-grad);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .benefit:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .benefit:hover::before { transform: scaleX(1); }
+  .benefit__icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--brand-grad-soft);
+    color: var(--brand-red);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+    font-size: 20px; font-weight: 800;
+  }
+  .benefit h4 {
+    font-size: 16px; font-weight: 700;
+    margin-bottom: 6px; line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .benefit p {
+    font-size: 13px; color: var(--text-soft);
+    line-height: 1.45;
+  }
+  @media (max-width: 1100px) { .benefits__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 768px) {
+    .benefits__grid { grid-template-columns: 1fr; }
+    .benefits { padding: 56px 20px; }
+  }
+
+  /* ===== ARCHITECTURE ===== */
+  .arch {
+    padding: 96px 24px;
+    background: var(--bg-dark);
+    color: white;
+    position: relative; overflow: hidden;
+  }
+  .arch__inner { max-width: var(--max); margin: 0 auto; position: relative; z-index: 1; }
+  .arch__head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  .arch__head .sec__eyebrow { color: var(--brand-orange); }
+  .arch__head h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+  .arch__head p { font-size: 18px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .arch__diagram {
+    display: grid; grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .arch__col {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .arch__col--core {
+    background: linear-gradient(135deg, rgba(246,133,36,0.18), rgba(193,32,39,0.15));
+    border-color: rgba(246,133,36,0.30);
+    text-align: center;
+  }
+  .arch__col h4 { font-size: 13px; font-weight: 700; color: var(--brand-orange); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+  .arch__col ul { list-style: none; }
+  .arch__col li { padding: 9px 0; font-size: 14px; color: rgba(255,255,255,0.85); border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
+  .arch__col li:first-of-type { border-top: none; }
+  .arch__col li .pill { display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.10); color: rgba(255,255,255,0.7); }
+  .arch__col--core .core__name { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin: 8px 0; background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .arch__col--core .core__desc { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+  .arch__col--core .core__tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .arch__col--core .core__tags span { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+  @media (max-width: 900px) {
+    .arch__diagram { grid-template-columns: 1fr; }
+    .arch { padding: 64px 20px; }
+  }
+
+  /* WhatsApp floating */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 90; transition: 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="./index.html" class="nav__logo">
+      <img src="./assets/img/Logo RoomBeast Chile.png" alt="RoomBeast" />
+    </a>
+    <ul class="nav__links">
+      <li><a href="./soy-agencia.html">Agencias</a></li>
+      <li><a href="./soy-hotel.html">Hoteles</a></li>
+      <li><a href="./soy-empresa.html">Empresas</a></li>
+      <li><a href="./integraciones.html">Integraciones</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a href="#demo" class="btn btn--ghost">Hablar con ventas</a>
+      <a href="https://cotizador.roombeast.com" class="btn btn--primary">Cotizar mi plan</a>
+      <button class="nav__burger" aria-label="Menu" id="burger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="./soy-agencia.html">Agencias</a></li>
+    <li><a href="./soy-hotel.html">Hoteles</a></li>
+    <li><a href="./soy-empresa.html">Empresas</a></li>
+    <li><a href="./integraciones.html">Integraciones</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#demo">Hablar con ventas</a></li>
+  </ul>
+  <a href="https://cotizador.roombeast.com" class="btn btn--primary btn--lg">Cotizar mi plan →</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__badge">
+      <span class="dot"></span>
+      <span>La plataforma B2B hotelera de LATAM</span>
+    </div>
+    <h1>La infraestructura tecnológica B2B que necesitas para <span class="grad">cotizar, reservar y facturar</span> hoteles en LATAM.</h1>
+    <p class="hero__sub">API-first. Inventario en tiempo real de 12,000+ hoteles. Tarifas dinámicas pre-negociadas. Sin Excel, sin mails, sin llamadas. 30 segundos por cotización en vez de 4 horas.</p>
+    <div class="hero__ctas">
+      <a href="https://cotizador.roombeast.com" class="btn btn--primary btn--lg">
+        Cotizar mi plan en 30 segundos
+        <span>→</span>
+      </a>
+      <a href="#demo" class="btn btn--outline btn--lg">Quiero una demo</a>
+    </div>
+    <p class="hero__trust">Sin tarjeta de crédito · Sin compromiso · Setup en 24 horas</p>
+
+    <div class="hero__stats">
+      <div class="stat">
+        <div class="stat__num">12K+</div>
+        <div class="stat__label">Hoteles conectados</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num">&lt;200ms</div>
+        <div class="stat__label">Tiempo de respuesta</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num">99.9%</div>
+        <div class="stat__label">Uptime</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num">1.5M+</div>
+        <div class="stat__label">Reservas procesadas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ECOSYSTEM ===== -->
+<section class="ecosystem">
+  <div class="ecosystem__inner reveal">
+    <div class="ecosystem__head">
+      <div class="sec__eyebrow">Un ecosistema, tres lados</div>
+      <h2 class="ecosystem__title">Conectamos agencias, hoteles y empresas en una sola plataforma.</h2>
+      <p class="ecosystem__sub">RoomBeast es la capa tecnológica que une la demanda B2B con la oferta hotelera de LATAM. Todos los participantes trabajan sobre la misma red.</p>
+    </div>
+    <img src="./assets/img/Header5.png" alt="Ecosistema RoomBeast: agencias, hoteles y empresas conectados" class="ecosystem__img" loading="lazy" />
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section class="benefits">
+  <div class="benefits__inner">
+    <div class="benefits__head reveal">
+      <div class="sec__eyebrow">Qué impulsamos</div>
+      <h2 class="sec__title">Cinco palancas para tu Agencia, Empresa y Hotel.</h2>
+      <p class="sec__sub">Lo que importa al cierre del trimestre, no solo features sueltos.</p>
+    </div>
+
+    <div class="benefits__grid">
+      <div class="benefit reveal">
+        <div class="benefit__icon">↑</div>
+        <h4>Impulsa la venta</h4>
+        <p>Más reservas cerradas por agente. Conversión más alta y ticket promedio mayor.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit__icon">⚡</div>
+        <h4>Productividad</h4>
+        <p>70% menos tiempo manual por reserva. Tu equipo trabaja en lo que mueve la aguja.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit__icon">📈</div>
+        <h4>Crecimiento</h4>
+        <p>Más reservas mensuales con el mismo headcount. Operación que acompaña tu pipeline.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit__icon">⤢</div>
+        <h4>Escalabilidad</h4>
+        <p>De 10 a 10.000 reservas mensuales sin cambiar de sistema. Cloud distribuido, SLA 99.9%.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit__icon">⚙</div>
+        <h4>Moderniza la operación</h4>
+        <p>Reemplaza Excel, mail y llamadas por una plataforma cloud auditable y trazable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEM / SOLUTION ===== -->
+<section class="sec" style="background: var(--bg-soft);">
+  <div class="sec__inner">
+    <div class="sec__head reveal">
+      <div class="sec__eyebrow">El problema y la solución</div>
+      <h2 class="sec__title">De decenas de intermediarios a una sola plataforma.</h2>
+      <p class="sec__sub">Hoy cada conexión comprador-hotel pasa por un laberinto de intermediarios. RoomBeast es la capa única que reemplaza ese caos.</p>
+    </div>
+
+    <div class="ps reveal">
+      <!-- ====== PROBLEMA ====== -->
+      <div class="ps__card ps__card--bad" data-modal="problema" role="button" tabindex="0" aria-label="Ampliar diagrama de problema">
+        <div class="ps__zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
+        <div class="ps__title">PROBLEMA</div>
+        <p class="ps__sub">Conexiones uno-a-uno entre cada comprador y cada hotel via decenas de intermediarios.</p>
+        <svg class="ps__svg" viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg" aria-label="Problema actual de distribucion hotelera B2B">
+          <defs>
+            <style>
+              .pn-line { stroke: #6B5DD3; stroke-width: 1.1; opacity: 0.5; fill: none; stroke-linecap: round; }
+              .pn-circle { fill: white; stroke: #E5631C; stroke-width: 1.8; }
+              .pn-mid { fill: #E5631C; stroke: none; }
+              .pn-mid-text { fill: white; font-size: 10px; font-weight: 700; font-family: Inter, sans-serif; text-anchor: middle; }
+              .pn-label { fill: #2B2B2B; font-size: 11px; font-weight: 600; font-family: Inter, sans-serif; text-anchor: middle; }
+              .ic { fill: none; stroke: #E5631C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+              .ic-fill { fill: #E5631C; stroke: none; }
+            </style>
+            <symbol id="i-store" viewBox="0 0 24 24"><path class="ic-fill" d="M5 4h14l2 5H3z"/><path class="ic" d="M4 9v11h16V9"/><path class="ic" d="M9 14h6v6H9z"/></symbol>
+            <symbol id="i-screen" viewBox="0 0 24 24"><rect class="ic" x="2.5" y="4" width="19" height="13" rx="2"/><path class="ic" d="M9 20h6M12 17v3"/><path class="ic-fill" d="M7 11l4-1.5-.5 1.5L13 11l-2 1 .8 1.6L9 12.6 7 13.5z"/></symbol>
+            <symbol id="i-handshake" viewBox="0 0 24 24"><path class="ic" d="M3 12l3-2 3 2 3-2 3 2 3-2 3 2"/><path class="ic" d="M3 12v3l3 2 3-2 3 2 3-2 3 2 3-2v-3"/><circle class="ic-fill" cx="9" cy="11" r="1.4"/><circle class="ic-fill" cx="15" cy="11" r="1.4"/></symbol>
+            <symbol id="i-bulb" viewBox="0 0 24 24"><path class="ic" d="M9 17a6 6 0 1 1 6 0v2H9z"/><path class="ic" d="M10 21h4"/></symbol>
+            <symbol id="i-plane" viewBox="0 0 24 24"><path class="ic-fill" d="M3 13l8-2 3-7 1.5.5-1 6 5-1 1 1.4-7 3-2 7-1.4-.4 3-5-7 1.5-2 2-1.5-.4 2-3z"/></symbol>
+            <symbol id="i-hotel" viewBox="0 0 24 24"><rect class="ic" x="6" y="3" width="12" height="18"/><rect class="ic-fill" x="8.5" y="6" width="2" height="2"/><rect class="ic-fill" x="13.5" y="6" width="2" height="2"/><rect class="ic-fill" x="8.5" y="10" width="2" height="2"/><rect class="ic-fill" x="13.5" y="10" width="2" height="2"/><rect class="ic-fill" x="8.5" y="14" width="2" height="2"/><rect class="ic-fill" x="13.5" y="14" width="2" height="2"/><rect class="ic-fill" x="11" y="18" width="2" height="3"/></symbol>
+            <symbol id="i-chain" viewBox="0 0 24 24"><rect class="ic" x="2" y="10" width="6" height="11"/><rect class="ic" x="9" y="5" width="6" height="16"/><rect class="ic" x="16" y="12" width="6" height="9"/><rect class="ic-fill" x="11" y="8" width="2" height="2"/><rect class="ic-fill" x="11" y="12" width="2" height="2"/></symbol>
+            <symbol id="i-bnb" viewBox="0 0 24 24"><path class="ic" d="M3 12L12 4l9 8v8H3z"/><path class="ic" d="M7 15h10M7 18h10"/><rect class="ic-fill" x="8" y="16" width="3" height="1.5"/></symbol>
+            <symbol id="i-key" viewBox="0 0 24 24"><circle class="ic" cx="8" cy="9" r="4.5"/><path class="ic" d="M12 9h10v3h-3v3"/><circle class="ic-fill" cx="8" cy="9" r="1.4"/></symbol>
+            <symbol id="i-bed" viewBox="0 0 24 24"><path class="ic" d="M3 18v-6c0-1 1-2 2-2h14c1 0 2 1 2 2v6"/><line class="ic" x1="3" y1="18" x2="21" y2="18"/><line class="ic" x1="3" y1="14" x2="21" y2="14"/><rect class="ic-fill" x="6" y="11" width="4" height="3" rx="1"/></symbol>
+          </defs>
+
+          <!-- TANGLED LINES (bottom layer) -->
+          <g class="pn-line">
+            <line x1="92" y1="60" x2="220" y2="80"/>
+            <line x1="92" y1="60" x2="340" y2="190"/>
+            <line x1="92" y1="60" x2="285" y2="410"/>
+            <line x1="92" y1="150" x2="270" y2="80"/>
+            <line x1="92" y1="150" x2="410" y2="80"/>
+            <line x1="92" y1="150" x2="340" y2="250"/>
+            <line x1="92" y1="150" x2="270" y2="330"/>
+            <line x1="92" y1="240" x2="340" y2="190"/>
+            <line x1="92" y1="240" x2="410" y2="80"/>
+            <line x1="92" y1="240" x2="410" y2="330"/>
+            <line x1="92" y1="330" x2="270" y2="80"/>
+            <line x1="92" y1="330" x2="270" y2="330"/>
+            <line x1="92" y1="330" x2="400" y2="410"/>
+            <line x1="92" y1="420" x2="285" y2="410"/>
+            <line x1="92" y1="420" x2="400" y2="410"/>
+            <line x1="92" y1="420" x2="340" y2="190"/>
+            <line x1="325" y1="80" x2="608" y2="150"/>
+            <line x1="325" y1="80" x2="608" y2="240"/>
+            <line x1="465" y1="80" x2="608" y2="60"/>
+            <line x1="465" y1="80" x2="608" y2="330"/>
+            <line x1="410" y1="190" x2="608" y2="60"/>
+            <line x1="410" y1="190" x2="608" y2="240"/>
+            <line x1="410" y1="190" x2="608" y2="420"/>
+            <line x1="410" y1="250" x2="608" y2="150"/>
+            <line x1="410" y1="250" x2="608" y2="330"/>
+            <line x1="335" y1="330" x2="608" y2="60"/>
+            <line x1="335" y1="330" x2="608" y2="420"/>
+            <line x1="470" y1="330" x2="608" y2="150"/>
+            <line x1="470" y1="330" x2="608" y2="240"/>
+            <line x1="325" y1="410" x2="608" y2="330"/>
+            <line x1="325" y1="410" x2="608" y2="420"/>
+            <line x1="445" y1="410" x2="608" y2="60"/>
+            <line x1="445" y1="410" x2="608" y2="150"/>
+          </g>
+
+          <!-- MIDDLE intermediaries (above lines) -->
+          <g>
+            <rect x="220" y="62" width="105" height="36" rx="7" class="pn-mid"/><text class="pn-mid-text" x="272" y="86">Aggregator</text>
+            <rect x="355" y="62" width="105" height="36" rx="7" class="pn-mid"/><text class="pn-mid-text" x="408" y="86">Bedbanks</text>
+            <rect x="270" y="172" width="140" height="36" rx="7" class="pn-mid"/><text class="pn-mid-text" x="340" y="195">Channel Manager</text>
+            <rect x="270" y="232" width="140" height="36" rx="7" class="pn-mid"/><text class="pn-mid-text" x="340" y="255">OTA Extranets</text>
+            <rect x="210" y="312" width="125" height="36" rx="7" class="pn-mid"/><text class="pn-mid-text" x="272" y="328">Travel Seller</text><text class="pn-mid-text" x="272" y="340">Extranets</text>
+            <rect x="355" y="312" width="110" height="36" rx="7" class="pn-mid"/><text class="pn-mid-text" x="410" y="328">REP</text><text class="pn-mid-text" x="410" y="340">Platform</text>
+            <rect x="225" y="392" width="120" height="36" rx="7" class="pn-mid"/><text class="pn-mid-text" x="285" y="415">Channel mgr</text>
+            <rect x="360" y="392" width="80" height="36" rx="7" class="pn-mid"/><text class="pn-mid-text" x="400" y="415">Switch</text>
+          </g>
+
+          <!-- LEFT buyers (top layer) -->
+          <g transform="translate(70,60)">
+            <g><circle r="22" class="pn-circle"/><use href="#i-store" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">OTA</text></g>
+            <g transform="translate(0,90)"><circle r="22" class="pn-circle"/><use href="#i-screen" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">Agencia</text></g>
+            <g transform="translate(0,180)"><circle r="22" class="pn-circle"/><use href="#i-handshake" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">Empresas</text></g>
+            <g transform="translate(0,270)"><circle r="22" class="pn-circle"/><use href="#i-bulb" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">DMC</text></g>
+            <g transform="translate(0,360)"><circle r="22" class="pn-circle"/><use href="#i-plane" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">Airlines</text></g>
+          </g>
+          <!-- RIGHT hotels (top layer) -->
+          <g transform="translate(630,60)">
+            <g><circle r="22" class="pn-circle"/><use href="#i-hotel" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">Indep.</text></g>
+            <g transform="translate(0,90)"><circle r="22" class="pn-circle"/><use href="#i-chain" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">Cadena</text></g>
+            <g transform="translate(0,180)"><circle r="22" class="pn-circle"/><use href="#i-bnb" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">B&amp;B</text></g>
+            <g transform="translate(0,270)"><circle r="22" class="pn-circle"/><use href="#i-key" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">Apto.</text></g>
+            <g transform="translate(0,360)"><circle r="22" class="pn-circle"/><use href="#i-bed" x="-11" y="-11" width="22" height="22"/><text class="pn-label" y="38">Hostel</text></g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ====== SOLUCION ====== -->
+      <div class="ps__card ps__card--good" data-modal="solucion" role="button" tabindex="0" aria-label="Ampliar diagrama de solución">
+        <div class="ps__zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
+        <div class="ps__title">SOLUCIÓN</div>
+        <p class="ps__sub">Una sola plataforma conecta a todos los compradores con todos los hoteles.</p>
+        <svg class="ps__svg" viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg" aria-label="Solucion RoomBeast">
+          <defs>
+            <style>
+              .sn-dot { stroke: #6B5DD3; stroke-width: 1.5; stroke-dasharray: 3 5; fill: none; stroke-linecap: round; }
+              .sn-tri { fill: none; stroke: #E5631C; stroke-width: 1.8; stroke-linejoin: round; }
+              .sn-circle { fill: white; stroke: #E5631C; stroke-width: 1.8; }
+              .sn-label { fill: #2B2B2B; font-size: 11px; font-weight: 600; font-family: Inter, sans-serif; text-anchor: middle; }
+              .sn-flow { fill: #5C53C3; font-size: 11.5px; font-weight: 700; font-family: Inter, sans-serif; }
+              .ic2 { fill: none; stroke: #E5631C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+              .ic2-fill { fill: #E5631C; stroke: none; }
+            </style>
+            <symbol id="s-store" viewBox="0 0 24 24"><path class="ic2-fill" d="M5 4h14l2 5H3z"/><path class="ic2" d="M4 9v11h16V9"/><path class="ic2" d="M9 14h6v6H9z"/></symbol>
+            <symbol id="s-screen" viewBox="0 0 24 24"><rect class="ic2" x="2.5" y="4" width="19" height="13" rx="2"/><path class="ic2" d="M9 20h6M12 17v3"/><path class="ic2-fill" d="M7 11l4-1.5-.5 1.5L13 11l-2 1 .8 1.6L9 12.6 7 13.5z"/></symbol>
+            <symbol id="s-handshake" viewBox="0 0 24 24"><path class="ic2" d="M3 12l3-2 3 2 3-2 3 2 3-2 3 2"/><path class="ic2" d="M3 12v3l3 2 3-2 3 2 3-2 3 2 3-2v-3"/><circle class="ic2-fill" cx="9" cy="11" r="1.4"/><circle class="ic2-fill" cx="15" cy="11" r="1.4"/></symbol>
+            <symbol id="s-bulb" viewBox="0 0 24 24"><path class="ic2" d="M9 17a6 6 0 1 1 6 0v2H9z"/><path class="ic2" d="M10 21h4"/></symbol>
+            <symbol id="s-plane" viewBox="0 0 24 24"><path class="ic2-fill" d="M3 13l8-2 3-7 1.5.5-1 6 5-1 1 1.4-7 3-2 7-1.4-.4 3-5-7 1.5-2 2-1.5-.4 2-3z"/></symbol>
+            <symbol id="s-hotel" viewBox="0 0 24 24"><rect class="ic2" x="6" y="3" width="12" height="18"/><rect class="ic2-fill" x="8.5" y="6" width="2" height="2"/><rect class="ic2-fill" x="13.5" y="6" width="2" height="2"/><rect class="ic2-fill" x="8.5" y="10" width="2" height="2"/><rect class="ic2-fill" x="13.5" y="10" width="2" height="2"/><rect class="ic2-fill" x="8.5" y="14" width="2" height="2"/><rect class="ic2-fill" x="13.5" y="14" width="2" height="2"/><rect class="ic2-fill" x="11" y="18" width="2" height="3"/></symbol>
+            <symbol id="s-chain" viewBox="0 0 24 24"><rect class="ic2" x="2" y="10" width="6" height="11"/><rect class="ic2" x="9" y="5" width="6" height="16"/><rect class="ic2" x="16" y="12" width="6" height="9"/><rect class="ic2-fill" x="11" y="8" width="2" height="2"/><rect class="ic2-fill" x="11" y="12" width="2" height="2"/></symbol>
+            <symbol id="s-bnb" viewBox="0 0 24 24"><path class="ic2" d="M3 12L12 4l9 8v8H3z"/><path class="ic2" d="M7 15h10M7 18h10"/><rect class="ic2-fill" x="8" y="16" width="3" height="1.5"/></symbol>
+            <symbol id="s-key" viewBox="0 0 24 24"><circle class="ic2" cx="8" cy="9" r="4.5"/><path class="ic2" d="M12 9h10v3h-3v3"/><circle class="ic2-fill" cx="8" cy="9" r="1.4"/></symbol>
+            <symbol id="s-bed" viewBox="0 0 24 24"><path class="ic2" d="M3 18v-6c0-1 1-2 2-2h14c1 0 2 1 2 2v6"/><line class="ic2" x1="3" y1="18" x2="21" y2="18"/><line class="ic2" x1="3" y1="14" x2="21" y2="14"/><rect class="ic2-fill" x="6" y="11" width="4" height="3" rx="1"/></symbol>
+          </defs>
+
+          <!-- DOTTED lines (bottom layer) -->
+          <g class="sn-dot">
+            <path d="M 92 60  Q 220 90 305 235"/>
+            <path d="M 92 150 Q 220 160 305 240"/>
+            <path d="M 92 240 L 295 240"/>
+            <path d="M 92 330 Q 220 300 305 245"/>
+            <path d="M 92 420 Q 220 380 305 250"/>
+            <path d="M 355 235 Q 480 90 608 60"/>
+            <path d="M 355 240 Q 480 160 608 150"/>
+            <path d="M 365 240 L 608 240"/>
+            <path d="M 355 245 Q 480 300 608 330"/>
+            <path d="M 355 250 Q 480 380 608 420"/>
+          </g>
+
+          <!-- Flow labels (triangles removed for cleaner look) -->
+          <g class="sn-flow">
+            <text x="148" y="180">Booking</text>
+            <text x="148" y="205">Guest Data</text>
+            <text x="148" y="230">Availability</text>
+            <text x="148" y="255">Rate Request</text>
+            <text x="148" y="280">Payments</text>
+          </g>
+          <g class="sn-flow" text-anchor="end">
+            <text x="512" y="200">Rates</text>
+            <text x="512" y="230">Content</text>
+            <text x="512" y="260">Custom Deals</text>
+          </g>
+
+          <!-- CENTER: stacked logo with real wordmark from brand -->
+          <g transform="translate(330,215)">
+            <image href="./assets/img/octopus-mark.png" x="-32" y="-38" width="64" height="64" preserveAspectRatio="xMidYMid meet"/>
+            <image href="./assets/img/wordmark.png" x="-50" y="32" width="100" height="22" preserveAspectRatio="xMidYMid meet"/>
+          </g>
+
+          <!-- LEFT buyers (top layer) -->
+          <g transform="translate(70,60)">
+            <g><circle r="22" class="sn-circle"/><use href="#s-store" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">OTA</text></g>
+            <g transform="translate(0,90)"><circle r="22" class="sn-circle"/><use href="#s-screen" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">Agencia</text></g>
+            <g transform="translate(0,180)"><circle r="22" class="sn-circle"/><use href="#s-handshake" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">Empresas</text></g>
+            <g transform="translate(0,270)"><circle r="22" class="sn-circle"/><use href="#s-bulb" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">DMC</text></g>
+            <g transform="translate(0,360)"><circle r="22" class="sn-circle"/><use href="#s-plane" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">Airlines</text></g>
+          </g>
+          <!-- RIGHT hotels (top layer) -->
+          <g transform="translate(630,60)">
+            <g><circle r="22" class="sn-circle"/><use href="#s-hotel" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">Indep.</text></g>
+            <g transform="translate(0,90)"><circle r="22" class="sn-circle"/><use href="#s-chain" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">Cadena</text></g>
+            <g transform="translate(0,180)"><circle r="22" class="sn-circle"/><use href="#s-bnb" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">B&amp;B</text></g>
+            <g transform="translate(0,270)"><circle r="22" class="sn-circle"/><use href="#s-key" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">Apto.</text></g>
+            <g transform="translate(0,360)"><circle r="22" class="sn-circle"/><use href="#s-bed" x="-11" y="-11" width="22" height="22"/><text class="sn-label" y="38">Hostel</text></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="sec">
+  <div class="sec__inner">
+    <div class="sec__head reveal">
+      <div class="sec__eyebrow">Cómo funciona</div>
+      <h2 class="sec__title">Una API. Tres flujos. Cero fricción.</h2>
+      <p class="sec__sub">Usa la web app o conecta directamente vía API. Lo mismo, en tu stack.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step__num">1</div>
+        <h3>Search engine inteligente</h3>
+        <p>Motor de búsqueda con filtros avanzados (destino, fechas, cancelación, distancia, amenities) que devuelve disponibilidad e inventario en tiempo real desde cada hotel conectado.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__num">2</div>
+        <h3>Pricing engine</h3>
+        <p>Motor de precios que aplica tu acuerdo comercial sobre la tarifa mayorista pre-negociada. Margen configurable por agente, segmento o cliente final. Output: cotización lista para enviar.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__num">3</div>
+        <h3>Booking y billing automation</h3>
+        <p>Confirmación instantánea vía API. Webhooks para tu CRM, contabilidad o channel manager. Factura mensual consolidada con XML/PDF para tu ERP.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="sec" style="background: var(--bg-soft);">
+  <div class="sec__inner">
+    <div class="sec__head reveal">
+      <div class="sec__eyebrow">Stack tecnológico</div>
+      <h2 class="sec__title">Lo que potencia tu operación.</h2>
+      <p class="sec__sub">No solo un marketplace: una plataforma técnica con todo lo que tu equipo de operaciones, tecnología y finanzas necesita.</p>
+    </div>
+
+    <div class="features">
+      <div class="feat reveal">
+        <div class="feat__icon">⚡</div>
+        <h4>Inventario en tiempo real</h4>
+        <p>Disponibilidad y precios actualizados al segundo desde cada hotel. Sin cachés rancios. Sin sorpresas en la confirmación.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat__icon">🔌</div>
+        <h4>API REST documentada</h4>
+        <p>Endpoints para search, quote, book, cancel y reporting. SDKs en JavaScript y Python. Sandbox para QA. Versionado semántico.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat__icon">🔔</div>
+        <h4>Webhooks de eventos</h4>
+        <p>Recibe notificaciones push de reservas, modificaciones, cancelaciones y pagos en tu CRM o sistema interno.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat__icon">📊</div>
+        <h4>Dashboards de BI</h4>
+        <p>Pickup, conversión, margen por destino y agente. Cohortes, retención, GMV. Exportable a Looker, PowerBI o CSV.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat__icon">🔐</div>
+        <h4>Multi-tenant + RBAC</h4>
+        <p>Roles granulares (admin, agente, finanzas, view-only). SSO con Google y Microsoft. Auditoría de cambios completa.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat__icon">🌐</div>
+        <h4>Conectividad con channel managers</h4>
+        <p>Integraciones nativas con SiteMinder, TravelClick, FNS Rooms, Cloudbeds, Argo, Opera, y otros. Sin doble entrada de inventario.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARCHITECTURE ===== -->
+<section class="arch">
+  <div class="arch__inner">
+    <div class="arch__head reveal">
+      <div class="sec__eyebrow">Arquitectura</div>
+      <h2>Construido para integrarse con tu stack.</h2>
+      <p>Capa central de búsqueda, pricing y bookings que se conecta con tus sistemas existentes (CRM, ERP, channel manager) y con la red de suministro hotelero. Sin lock-in.</p>
+    </div>
+
+    <div class="arch__diagram reveal">
+      <div class="arch__col">
+        <h4>Tu stack</h4>
+        <ul>
+          <li>CRM (HubSpot, Salesforce) <span class="pill">webhooks</span></li>
+          <li>ERP / contabilidad <span class="pill">XML/CSV</span></li>
+          <li>Booking engine propio <span class="pill">API</span></li>
+          <li>Channel manager <span class="pill">native</span></li>
+          <li>BI tools <span class="pill">Looker/PowerBI</span></li>
+        </ul>
+      </div>
+      <div class="arch__col arch__col--core">
+        <h4>Plataforma</h4>
+        <div class="core__name">RoomBeast Core</div>
+        <p class="core__desc">Search · Pricing · Booking · Billing</p>
+        <div class="core__tags">
+          <span>API REST</span>
+          <span>Webhooks</span>
+          <span>SDKs JS/Python</span>
+          <span>SSO</span>
+          <span>SOC 2 ready</span>
+          <span>99.9% SLA</span>
+        </div>
+      </div>
+      <div class="arch__col">
+        <h4>Red de suministro</h4>
+        <ul>
+          <li>12,000+ hoteles directos <span class="pill">live</span></li>
+          <li>Cadenas internacionales <span class="pill">channel managers/pms</span></li>
+          <li>Boutique independientes <span class="pill">direct</span></li>
+          <li>20+ países LATAM + outbound <span class="pill">global</span></li>
+          <li>Tarifas mayoristas pre-negociadas <span class="pill">B2B</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUDIENCES ===== -->
+<section class="sec">
+  <div class="sec__inner">
+    <div class="sec__head reveal">
+      <div class="sec__eyebrow">Para quién</div>
+      <h2 class="sec__title">Pensado para tu rol.</h2>
+      <p class="sec__sub">Cada perfil resuelve un problema distinto. Encuentra el tuyo.</p>
+    </div>
+
+    <div class="audiences">
+      <a href="./soy-agencia.html" class="aud reveal">
+        <div class="aud__label">Agencias</div>
+        <h4>Agencias de viaje</h4>
+        <p>Reemplaza Excel y mail por una plataforma única de cotización. Margen configurable, multi-usuario, dashboards.</p>
+        <span class="aud__arrow">Ver para agencias →</span>
+      </a>
+      <a href="./soy-hotel.html" class="aud reveal">
+        <div class="aud__label">Hoteles</div>
+        <h4>Hoteles</h4>
+        <p>Canal B2B nuevo sin doble entrada de inventario. Sincronización vía channel manager o API. Cero costo de onboarding.</p>
+        <span class="aud__arrow">Ver para hoteles →</span>
+      </a>
+      <a href="./soy-empresa.html" class="aud reveal">
+        <div class="aud__label">Empresas</div>
+        <h4>Empresas con corporate travel</h4>
+        <p>Tecnología propia con tu política de viaje codificada. Tarifas negociadas, autorización por flujo, factura única.</p>
+        <span class="aud__arrow">Ver para empresas →</span>
+      </a>
+      <a href="./integraciones.html" class="aud reveal">
+        <div class="aud__label">Partners</div>
+        <h4>Integrated partners</h4>
+        <p>Channel managers, PMS, OTAs, tecnologías corporate y consultoras. Programa de API partners con revenue share.</p>
+        <span class="aud__arrow">Ver para partners →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NUMBERS BAND ===== -->
+<section class="numbers reveal">
+  <div class="numbers__inner">
+    <div>
+      <div class="num__big">&lt;200ms</div>
+      <div class="num__label">Tiempo promedio de respuesta del motor de búsqueda. p95 bajo 400ms.</div>
+    </div>
+    <div>
+      <div class="num__big">99.9%</div>
+      <div class="num__label">Uptime mensual con SLA garantizado. Infraestructura distribuida en LATAM.</div>
+    </div>
+    <div>
+      <div class="num__big">80%</div>
+      <div class="num__label">Reducción de tiempos en operación hotelera y procesamiento de reservas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing" id="pricing">
+  <div class="pricing__inner">
+    <div class="sec__head reveal">
+      <div class="sec__eyebrow">Pricing</div>
+      <h2 class="sec__title">Planes pensados para cada etapa.</h2>
+      <p class="sec__sub">Desde agencias que recién exploran el B2B hasta mayoristas con miles de transacciones. Solo pagas por lo que usas.</p>
+    </div>
+
+    <div class="pricing__grid reveal">
+      <!-- Starter -->
+      <div class="plan">
+        <div class="plan__name">Starter</div>
+        <div class="plan__price">USD 900<small> /mes</small></div>
+        <div class="plan__volume">Hasta 200 transacciones/mes</div>
+        <p class="plan__desc">Para agencias que recién están explorando el ecosistema B2B.</p>
+        <ul class="plan__features">
+          <li class="plan__feat">Catálogo completo de 12K+ hoteles</li>
+          <li class="plan__feat">Hasta 3 usuarios</li>
+          <li class="plan__feat">Web app + cotizaciones PDF</li>
+          <li class="plan__feat">Soporte por email</li>
+        </ul>
+        <a href="https://cotizador.roombeast.com" class="plan__cta">Empezar</a>
+      </div>
+
+      <!-- Growth (most popular) -->
+      <div class="plan plan--popular">
+        <span class="plan__badge">Más popular</span>
+        <div class="plan__name">Growth</div>
+        <div class="plan__price">USD 1.260<small> /mes</small></div>
+        <div class="plan__volume">~500 transacciones/mes</div>
+        <p class="plan__desc">Para agencias en crecimiento con volumen recurrente y equipo dedicado.</p>
+        <ul class="plan__features">
+          <li class="plan__feat">Todo lo de Starter</li>
+          <li class="plan__feat">Usuarios ilimitados</li>
+          <li class="plan__feat">Margen configurable por agente</li>
+          <li class="plan__feat">Dashboards de pickup</li>
+          <li class="plan__feat">Soporte prioritario &lt;1h</li>
+        </ul>
+        <a href="https://cotizador.roombeast.com" class="plan__cta">Empezar</a>
+      </div>
+
+      <!-- Scale -->
+      <div class="plan">
+        <div class="plan__name">Scale</div>
+        <div class="plan__price">USD 2.000<small> /mes</small></div>
+        <div class="plan__volume">1.000+ transacciones/mes</div>
+        <p class="plan__desc">Para agencias maduras con múltiples usuarios y operación intensiva.</p>
+        <ul class="plan__features">
+          <li class="plan__feat">Todo lo de Growth</li>
+          <li class="plan__feat">API REST + webhooks</li>
+          <li class="plan__feat">SSO con Google/Microsoft</li>
+          <li class="plan__feat">Solutions Engineer dedicado</li>
+        </ul>
+        <a href="https://cotizador.roombeast.com" class="plan__cta">Empezar</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="plan plan--enterprise">
+        <div class="plan__name">Enterprise</div>
+        <div class="plan__price">Cotizar</div>
+        <div class="plan__volume">USD 4.000 – 12.000/mes</div>
+        <p class="plan__desc">Para grandes mayoristas con necesidades custom y SLA dedicado.</p>
+        <ul class="plan__features">
+          <li class="plan__feat">Todo lo de Scale</li>
+          <li class="plan__feat">SLA 99.99% con penalidad</li>
+          <li class="plan__feat">Integraciones custom</li>
+          <li class="plan__feat">Account manager + L3 support</li>
+        </ul>
+        <a href="mailto:jc@roombeast.com?subject=Plan%20Enterprise%20RoomBeast" class="plan__cta">Hablar con ventas</a>
+      </div>
+    </div>
+
+    <!-- Cotizador embed -->
+    <div class="cotizador-block reveal">
+      <h3>¿No sabes cuál es tu plan?</h3>
+      <p>Cotiza tu plan exacto en 30 segundos según tu volumen real. Sin tarjeta de crédito.</p>
+      <iframe class="cotizador-frame" src="https://cotizador.roombeast.com" title="Cotizador RoomBeast" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec">
+  <div class="sec__inner">
+    <div class="sec__head reveal">
+      <div class="sec__eyebrow">Preguntas frecuentes</div>
+      <h2 class="sec__title">Lo que más nos preguntan.</h2>
+    </div>
+
+    <div class="faq__list">
+      <div class="faq__item reveal">
+        <button class="faq__q"><span>¿La plataforma se usa standalone o necesito integrarla?</span><span>+</span></button>
+        <div class="faq__a">Las dos cosas. La mayoría empieza con la web app sin tocar código. Cuando quieres integrar con tu CRM, booking engine o channel manager, usas la API REST. Documentación, sandbox y SDKs en JavaScript/Python disponibles desde el día 1.</div>
+      </div>
+      <div class="faq__item reveal">
+        <button class="faq__q"><span>¿Cómo manejan inventario y disponibilidad en tiempo real?</span><span>+</span></button>
+        <div class="faq__a">Cada búsqueda consulta inventario en vivo contra cada hotel conectado (vía API directa, channel manager o PMS según el caso). Latencia promedio &lt;200ms, p95 &lt;400ms. No usamos caché para precio ni disponibilidad final. La confirmación de reserva es atómica e idempotente.</div>
+      </div>
+      <div class="faq__item reveal">
+        <button class="faq__q"><span>¿Qué integraciones tienen hechas?</span><span>+</span></button>
+        <div class="faq__a">Channel managers: SiteMinder, TravelClick, FNS Rooms, Cloudbeds, Rategain. PMS hoteleros: Argo, Opera. Tour operators: Travel Compositor, Juniper, Tour Plan. CRM: HubSpot, Salesforce (vía webhooks). ERP: cualquiera vía XML/CSV. Si tu sistema no está, lo conectamos con la API REST. Ver <a href="./integraciones.html" style="color:var(--brand-red);font-weight:600">Integraciones</a>.</div>
+      </div>
+      <div class="faq__item reveal">
+        <button class="faq__q"><span>¿Seguridad y compliance?</span><span>+</span></button>
+        <div class="faq__a">Encriptación TLS 1.3 en tránsito, AES-256 at rest. SSO con Google y Microsoft. RBAC granular con roles configurables. Auditoría completa de cambios. SOC 2 Type II en proceso (ETA Q2 2026). Cumplimos con LGPD, Habeas Data y normativas locales de protección de datos.</div>
+      </div>
+      <div class="faq__item reveal">
+        <button class="faq__q"><span>¿Cómo es el pricing?</span><span>+</span></button>
+        <div class="faq__a">3 planes (Starter, Pro, Enterprise) que escalan con tu volumen mensual de reservas y usuarios. El cotizador en cotizador.roombeast.com te calcula el plan exacto en 30 segundos. Sin setup fee, sin permanencia (excepto Enterprise con descuento por volumen).</div>
+      </div>
+      <div class="faq__item reveal">
+        <button class="faq__q"><span>¿Cuánto demora el setup técnico?</span><span>+</span></button>
+        <div class="faq__a">Web app: cuenta lista en menos de 24h, onboarding de 30 min, tu equipo cotiza el mismo día. Integración API: 2-5 días según complejidad. Te asignamos un Solutions Engineer dedicado. Sandbox disponible desde el día 1 para que tu equipo de tech pruebe sin riesgo.</div>
+      </div>
+      <div class="faq__item reveal">
+        <button class="faq__q"><span>¿En qué países opera RoomBeast?</span><span>+</span></button>
+        <div class="faq__a">LATAM completo: Chile, Argentina, Colombia, Perú, Brasil, México, Uruguay, Ecuador, Bolivia, Paraguay, Costa Rica, Panamá y más. Catálogo outbound a USA, Europa y Asia para viajes corporate y ocio fuera de la región.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final" id="demo">
+  <div class="final__inner reveal">
+    <h2>Listo para modernizar tu operación hotelera B2B?</h2>
+    <p>15 minutos. Demo con datos reales de tu segmento. Si la plataforma resuelve tu problema, hacemos el setup esa misma semana.</p>
+    <div class="hero__ctas">
+      <a href="https://cotizador.roombeast.com" class="btn btn--primary btn--lg">Cotizar mi plan</a>
+      <a href="mailto:jc@roombeast.com?subject=Quiero%20una%20demo%20de%20RoomBeast" class="btn btn--outline btn--lg">Agendar demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="./assets/img/Logo RoomBeast Chile.png" alt="RoomBeast" />
+      <p>El marketplace B2B hotelero líder en LATAM. Tarifas mayoristas en 12,000+ hoteles, en una sola plataforma.</p>
+    </div>
+    <div>
+      <h5>Producto</h5>
+      <ul>
+        <li><a href="./soy-agencia.html">Para agencias</a></li>
+        <li><a href="./soy-hotel.html">Para hoteles</a></li>
+        <li><a href="./soy-empresa.html">Para empresas</a></li>
+        <li><a href="./integraciones.html">Integraciones</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Acción</h5>
+      <ul>
+        <li><a href="https://cotizador.roombeast.com">Cotizar mi plan</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#demo">Pedir demo</a></li>
+        <li><a href="mailto:jc@roombeast.com">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#">Acerca de</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Términos</a></li>
+        <li><a href="#">Privacidad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 RoomBeast. Hecho en LATAM.</span>
+    <span>Santiago · Bogotá · Lima · Buenos Aires</span>
+  </div>
+</footer>
+
+
+<!-- Problem/Solution modal -->
+<div class="ps-modal" id="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-modal-title">
+  <div class="ps-modal__inner">
+    <button class="ps-modal__close" id="ps-modal-close" aria-label="Cerrar">&times;</button>
+    <h3 class="ps-modal__title" id="ps-modal-title"></h3>
+    <p class="ps-modal__sub" id="ps-modal-sub"></p>
+    <div class="ps-modal__svg-wrap" id="ps-modal-svg"></div>
+  </div>
+</div>
+
+<!-- WhatsApp floating -->
+<a href="https://wa.me/56936784091" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    burger.classList.toggle('open', isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    burger.classList.remove('open');
+    document.body.classList.remove('menu-open');
+  }));
+
+  // FAQ toggle
+  document.querySelectorAll('.faq__item').forEach(item => {
+    item.querySelector('.faq__q').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Problem/Solution modal
+  (function() {
+    const modal = document.getElementById('ps-modal');
+    const modalTitle = document.getElementById('ps-modal-title');
+    const modalSub = document.getElementById('ps-modal-sub');
+    const modalSvg = document.getElementById('ps-modal-svg');
+    const closeBtn = document.getElementById('ps-modal-close');
+    if (!modal) return;
+
+    function openModal(card) {
+      const title = card.querySelector('.ps__title')?.textContent || '';
+      const sub = card.querySelector('.ps__sub')?.textContent || '';
+      const svg = card.querySelector('svg.ps__svg');
+      if (!svg) return;
+      modalTitle.textContent = title;
+      modalSub.textContent = sub;
+      modalSvg.innerHTML = svg.outerHTML;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      modalSvg.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.ps__card').forEach(card => {
+      card.addEventListener('click', () => openModal(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); }
+      });
+    });
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  })();
+
+</script>
+
+<!-- HubSpot tracking -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/51354334.js"></script>
+
+<!-- Google tag (gtag.js) - Google Ads RoomBeast -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18156372116"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18156372116');
+</script>
+
+</body>
+</html>
