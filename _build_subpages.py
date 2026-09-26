@@ -76,7 +76,7 @@ FOOTER = '''<!-- ===== FOOTER ===== -->
         <li><a href="./index.html">Home</a></li>
         <li><a href="#">Blog</a></li>
         <li><a href="#">Términos</a></li>
-        <li><a href="#">Privacidad</a></li>
+        <li><a href="/privacidad">Privacidad</a></li>
       </ul>
     </div>
   </div>
