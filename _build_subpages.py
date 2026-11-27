@@ -129,6 +129,9 @@ def page(title, description, body):
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
 <meta name="description" content="{description}" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="./assets/img/octopus-fav.png" />
 <link rel="shortcut icon" href="./assets/img/octopus-fav.png" />
 <link rel="apple-touch-icon" href="./assets/img/octopus-fav.png" />
