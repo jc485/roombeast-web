@@ -550,6 +550,29 @@
   }
   .wa-float:hover { transform: scale(1.08); }
   .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ===== MARKETPLACE vs SAAS (27-nov-2026) ===== */
+  .nav__links a { white-space: nowrap; }
+  .nav__logo { flex-shrink: 0; }
+  @media (max-width: 1320px) { .nav__links { gap: 2px; } .nav__links a { padding: 10px 11px; font-size: 14px; } }
+  @media (max-width: 1120px) and (min-width: 901px) { .nav__cta .btn--ghost { display: none; } .nav__links a { padding: 8px 8px; } }
+  @media (max-width: 1000px) and (min-width: 901px) { .nav__links a { font-size: 13px; padding: 8px 5px; } .nav__logo img { height: 36px; } }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1040px; margin: 0 auto; }
+  .mode { position: relative; padding: 36px 32px; border-radius: var(--radius); border: 1px solid var(--border); background: white; display: flex; flex-direction: column; }
+  .mode--free { border-color: rgba(246,133,36,0.35); box-shadow: var(--shadow-md); }
+  .mode__tag { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: var(--bg-soft); color: var(--text-soft); margin-bottom: 16px; }
+  .mode--free .mode__tag { background: var(--brand-grad); color: white; }
+  .mode h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .mode__price { font-size: 17px; font-weight: 700; color: var(--brand-red); margin-bottom: 12px; }
+  .mode__desc { font-size: 15px; color: var(--text-soft); line-height: 1.5; margin-bottom: 18px; }
+  .mode ul { list-style: none; margin-bottom: 24px; flex-grow: 1; }
+  .mode li { position: relative; padding: 8px 0 8px 28px; font-size: 15px; color: var(--text-soft); line-height: 1.45; border-top: 1px solid var(--border); }
+  .mode li:first-child { border-top: none; }
+  .mode li::before { content: '✓'; position: absolute; left: 0; top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-grad); color: white; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .mode .btn { align-self: flex-start; }
+  .mp-banner { max-width: 980px; margin: 0 auto 40px; padding: 18px 24px; border-radius: var(--radius); background: var(--brand-grad-soft); border: 1px solid rgba(246,133,36,0.25); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 15px; color: var(--text); }
+  .mp-banner a { font-weight: 700; color: var(--brand-red); text-decoration: none; white-space: nowrap; }
+  @media (max-width: 900px) { .modes { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -564,7 +587,8 @@
       <li><a href="./soy-hotel.html">Hoteles</a></li>
       <li><a href="./soy-empresa.html">Empresas</a></li>
       <li><a href="./integraciones.html">Integraciones</a></li>
-      <li><a href="./index.html#pricing">Pricing</a></li>
+      <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
     </ul>
     <div class="nav__cta">
       <a href="./index.html#demo" class="btn btn--ghost">Hablar con ventas</a>
@@ -582,7 +606,8 @@
     <li><a href="./soy-hotel.html">Hoteles</a></li>
     <li><a href="./soy-empresa.html">Empresas</a></li>
     <li><a href="./integraciones.html">Integraciones</a></li>
-    <li><a href="./index.html#pricing">Pricing</a></li>
+    <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
     <li><a href="./index.html#demo">Hablar con ventas</a></li>
   </ul>
   <a href="https://cotizador.roombeast.com" class="btn btn--primary btn--lg">Cotizar mi plan →</a>
@@ -620,7 +645,7 @@
     <div class="features">
       <div class="feat reveal"><div class="feat__icon">🛒</div><h4>Tecnologías corporate</h4><p>Suma inventario hotelero pre-negociado a tu producto de corporate travel sin negociar con cada cadena.</p></div>
       <div class="feat reveal"><div class="feat__icon">📅</div><h4>CRMs y booking engines</h4><p>Embebe búsqueda y reserva de hoteles directo en tu producto. Tu UX, nuestro motor de pricing.</p></div>
-      <div class="feat reveal"><div class="feat__icon">🏨</div><h4>Channel managers</h4><p>Conecta tus hoteles a una red B2B con 3,000+ agencias activas. Onboarding técnico desde tu lado.</p></div>
+      <div class="feat reveal"><div class="feat__icon">🏨</div><h4>Channel managers</h4><p>Conecta tus hoteles a la red B2B de agencias y empresas de RoomBeast. Onboarding técnico desde tu lado.</p></div>
       <div class="feat reveal"><div class="feat__icon">📊</div><h4>Consultoras travel</h4><p>Si gestionas programa de viaje de clientes corporate, conecta RoomBeast como tu motor de bookings.</p></div>
       <div class="feat reveal"><div class="feat__icon">🌐</div><h4>OTAs nicho</h4><p>Si tienes una OTA vertical (eventos, deportes, congresos), conecta nuestra red hotelera B2B.</p></div>
       <div class="feat reveal"><div class="feat__icon">🤝</div><h4>Affiliates y resellers</h4><p>Vende bajo tu marca con white-label. Comisión transparente. Soporte L2 incluido.</p></div>
@@ -710,7 +735,7 @@
   <div class="footer__inner">
     <div class="footer__brand">
       <img src="./assets/img/Logo RoomBeast Chile.png" alt="RoomBeast" />
-      <p>La plataforma B2B hotelera de LATAM. Infraestructura técnica para cotizar, reservar y facturar 12,000+ hoteles desde un solo lugar.</p>
+      <p>Marketplace B2B hotelero con acceso sin costo y SaaS para agencias, empresas y mayoristas. 12,000+ hoteles en Chile, Colombia, Perú y Argentina.</p>
     </div>
     <div>
       <h5>Producto</h5>
@@ -725,7 +750,8 @@
       <h5>Acción</h5>
       <ul>
         <li><a href="https://cotizador.roombeast.com">Cotizar mi plan</a></li>
-        <li><a href="./index.html#pricing">Pricing</a></li>
+        <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
         <li><a href="./index.html#demo">Pedir demo</a></li>
         <li><a href="mailto:jc@roombeast.com">Contacto</a></li>
       </ul>
@@ -734,8 +760,6 @@
       <h5>Empresa</h5>
       <ul>
         <li><a href="./index.html">Home</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Términos</a></li>
         <li><a href="/privacidad">Privacidad</a></li>
       </ul>
     </div>

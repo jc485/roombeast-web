@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>RoomBeast para empresas — tecnología corporate con tu política codificada</title>
-<meta name="description" content="Tu política de viajes ejecutable en una plataforma. Tarifas mayoristas, autorización por flujo, factura única." />
+<meta name="description" content="Tu política de viajes ejecutable en una plataforma. Tarifas mayoristas, autorización por flujo y acceso sin costo al marketplace." />
 <link rel="icon" type="image/png" href="./assets/img/octopus-fav.png" />
 <link rel="shortcut icon" href="./assets/img/octopus-fav.png" />
 <link rel="apple-touch-icon" href="./assets/img/octopus-fav.png" />
@@ -550,6 +550,29 @@
   }
   .wa-float:hover { transform: scale(1.08); }
   .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ===== MARKETPLACE vs SAAS (27-nov-2026) ===== */
+  .nav__links a { white-space: nowrap; }
+  .nav__logo { flex-shrink: 0; }
+  @media (max-width: 1320px) { .nav__links { gap: 2px; } .nav__links a { padding: 10px 11px; font-size: 14px; } }
+  @media (max-width: 1120px) and (min-width: 901px) { .nav__cta .btn--ghost { display: none; } .nav__links a { padding: 8px 8px; } }
+  @media (max-width: 1000px) and (min-width: 901px) { .nav__links a { font-size: 13px; padding: 8px 5px; } .nav__logo img { height: 36px; } }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1040px; margin: 0 auto; }
+  .mode { position: relative; padding: 36px 32px; border-radius: var(--radius); border: 1px solid var(--border); background: white; display: flex; flex-direction: column; }
+  .mode--free { border-color: rgba(246,133,36,0.35); box-shadow: var(--shadow-md); }
+  .mode__tag { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: var(--bg-soft); color: var(--text-soft); margin-bottom: 16px; }
+  .mode--free .mode__tag { background: var(--brand-grad); color: white; }
+  .mode h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .mode__price { font-size: 17px; font-weight: 700; color: var(--brand-red); margin-bottom: 12px; }
+  .mode__desc { font-size: 15px; color: var(--text-soft); line-height: 1.5; margin-bottom: 18px; }
+  .mode ul { list-style: none; margin-bottom: 24px; flex-grow: 1; }
+  .mode li { position: relative; padding: 8px 0 8px 28px; font-size: 15px; color: var(--text-soft); line-height: 1.45; border-top: 1px solid var(--border); }
+  .mode li:first-child { border-top: none; }
+  .mode li::before { content: '✓'; position: absolute; left: 0; top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-grad); color: white; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .mode .btn { align-self: flex-start; }
+  .mp-banner { max-width: 980px; margin: 0 auto 40px; padding: 18px 24px; border-radius: var(--radius); background: var(--brand-grad-soft); border: 1px solid rgba(246,133,36,0.25); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 15px; color: var(--text); }
+  .mp-banner a { font-weight: 700; color: var(--brand-red); text-decoration: none; white-space: nowrap; }
+  @media (max-width: 900px) { .modes { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -564,7 +587,8 @@
       <li><a href="./soy-hotel.html">Hoteles</a></li>
       <li><a href="./soy-empresa.html">Empresas</a></li>
       <li><a href="./integraciones.html">Integraciones</a></li>
-      <li><a href="./index.html#pricing">Pricing</a></li>
+      <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
     </ul>
     <div class="nav__cta">
       <a href="#contacto" class="btn btn--ghost">Hablar con ventas</a>
@@ -582,7 +606,8 @@
     <li><a href="./soy-hotel.html">Hoteles</a></li>
     <li><a href="./soy-empresa.html">Empresas</a></li>
     <li><a href="./integraciones.html">Integraciones</a></li>
-    <li><a href="./index.html#pricing">Pricing</a></li>
+    <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
     <li><a href="#contacto">Hablar con ventas</a></li>
   </ul>
   <a href="#contacto" class="btn btn--primary btn--lg">Pedir cotización →</a>
@@ -594,7 +619,7 @@
   <div class="hero__inner">
     <div class="hero__badge"><span class="dot"></span><span>Para empresas con corporate travel</span></div>
     <h1>Tu política de viaje, <span class="grad">codificada en una plataforma.</span> Una sola factura.</h1>
-    <p class="hero__sub">RoomBeast es la tecnología que tu empresa necesita: políticas configurables, tarifas mayoristas pre-negociadas, autorización por flujo y factura única mensual a finanzas. Visibilidad total del gasto en viajes.</p>
+    <p class="hero__sub">RoomBeast es la tecnología que tu empresa necesita: políticas configurables, tarifas mayoristas pre-negociadas, autorización por flujo y facturación electrónica lista para finanzas. Visibilidad total del gasto en viajes.</p>
     <div class="hero__ctas">
       <a href="#contacto" class="btn btn--primary btn--lg">Pedir cotización corporate<span>→</span></a>
       <a href="#contacto" class="btn btn--outline btn--lg">Quiero una demo</a>
@@ -602,7 +627,7 @@
     <p class="hero__trust">Setup en una semana · Sin minimum spend · Onboarding incluido</p>
     <div class="hero__stats">
       <div class="stat"><div class="stat__num">15-25%</div><div class="stat__label">Ahorro promedio en hoteles</div></div>
-      <div class="stat"><div class="stat__num">1</div><div class="stat__label">Factura mensual única</div></div>
+      <div class="stat"><div class="stat__num">$0</div><div class="stat__label">Acceso al marketplace</div></div>
       <div class="stat"><div class="stat__num">100%</div><div class="stat__label">Compliance con tu política</div></div>
       <div class="stat"><div class="stat__num">∞</div><div class="stat__label">Viajeros incluidos</div></div>
     </div>
@@ -636,7 +661,7 @@
           <li>Tus viajeros reservan dentro de la plataforma</li>
           <li>Política codificada: límites, ciudades, autorización</li>
           <li>Tarifas mayoristas pre-negociadas (15-25% menos)</li>
-          <li>Una factura mensual consolidada a finanzas</li>
+          <li>Facturación electrónica por reserva para finanzas</li>
           <li>Dashboard de gasto por área, viajero y proyecto</li>
         </ul>
       </div>
@@ -655,9 +680,9 @@
       <div class="feat reveal"><div class="feat__icon">📋</div><h4>Policy engine</h4><p>Límite máximo por noche según ciudad, categoría de hotel preferida, antelación mínima, ventana de reserva. Todo configurable.</p></div>
       <div class="feat reveal"><div class="feat__icon">✅</div><h4>Flujos de aprobación</h4><p>Reservas fuera de política requieren aprobación de líder o finanzas. Slack/Teams notification incluido.</p></div>
       <div class="feat reveal"><div class="feat__icon">👥</div><h4>RBAC granular</h4><p>Roles: traveler, manager, finance, admin. Cada uno ve y hace lo que corresponde. SSO con tu IdP.</p></div>
-      <div class="feat reveal"><div class="feat__icon">🧾</div><h4>Factura única mensual</h4><p>Una factura por mes con desglose por área, proyecto y viajero. XML/PDF listo para tu ERP.</p></div>
+      <div class="feat reveal"><div class="feat__icon">🧾</div><h4>Facturación electrónica</h4><p>Factura por reserva con desglose por área, proyecto y viajero. XML/PDF listo para tu ERP.</p></div>
       <div class="feat reveal"><div class="feat__icon">📊</div><h4>Spend analytics</h4><p>Gasto por destino, por área, por persona. Comparativo año-contra-año. Detección de outliers automática.</p></div>
-      <div class="feat reveal"><div class="feat__icon">🌎</div><h4>Cobertura global</h4><p>12,000+ hoteles en LATAM + outbound USA/Europa/Asia para viajes internacionales corporate.</p></div>
+      <div class="feat reveal"><div class="feat__icon">🌎</div><h4>Cobertura regional</h4><p>12,000+ hoteles con tarifa B2B en Chile, Colombia, Perú y Argentina.</p></div>
     </div>
   </div>
 </section>
@@ -713,7 +738,7 @@
   <div class="footer__inner">
     <div class="footer__brand">
       <img src="./assets/img/Logo RoomBeast Chile.png" alt="RoomBeast" />
-      <p>La plataforma B2B hotelera de LATAM. Infraestructura técnica para cotizar, reservar y facturar 12,000+ hoteles desde un solo lugar.</p>
+      <p>Marketplace B2B hotelero con acceso sin costo y SaaS para agencias, empresas y mayoristas. 12,000+ hoteles en Chile, Colombia, Perú y Argentina.</p>
     </div>
     <div>
       <h5>Producto</h5>
@@ -736,8 +761,6 @@
       <h5>Empresa</h5>
       <ul>
         <li><a href="./index.html">Home</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Términos</a></li>
         <li><a href="/privacidad">Privacidad</a></li>
       </ul>
     </div>

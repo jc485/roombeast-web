@@ -20,7 +20,8 @@ NAV = '''<!-- ===== NAVBAR ===== -->
       <li><a href="./soy-hotel.html">Hoteles</a></li>
       <li><a href="./soy-empresa.html">Empresas</a></li>
       <li><a href="./integraciones.html">Integraciones</a></li>
-      <li><a href="./index.html#pricing">Pricing</a></li>
+      <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
     </ul>
     <div class="nav__cta">
       <a href="./index.html#demo" class="btn btn--ghost">Hablar con ventas</a>
@@ -38,7 +39,8 @@ NAV = '''<!-- ===== NAVBAR ===== -->
     <li><a href="./soy-hotel.html">Hoteles</a></li>
     <li><a href="./soy-empresa.html">Empresas</a></li>
     <li><a href="./integraciones.html">Integraciones</a></li>
-    <li><a href="./index.html#pricing">Pricing</a></li>
+    <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
     <li><a href="./index.html#demo">Hablar con ventas</a></li>
   </ul>
   <a href="https://cotizador.roombeast.com" class="btn btn--primary btn--lg">Cotizar mi plan →</a>
@@ -50,7 +52,7 @@ FOOTER = '''<!-- ===== FOOTER ===== -->
   <div class="footer__inner">
     <div class="footer__brand">
       <img src="./assets/img/Logo RoomBeast Chile.png" alt="RoomBeast" />
-      <p>La plataforma B2B hotelera de LATAM. Infraestructura técnica para cotizar, reservar y facturar 12,000+ hoteles desde un solo lugar.</p>
+      <p>Marketplace B2B hotelero con acceso sin costo y SaaS para agencias, empresas y mayoristas. 12,000+ hoteles en Chile, Colombia, Perú y Argentina.</p>
     </div>
     <div>
       <h5>Producto</h5>
@@ -65,7 +67,8 @@ FOOTER = '''<!-- ===== FOOTER ===== -->
       <h5>Acción</h5>
       <ul>
         <li><a href="https://cotizador.roombeast.com">Cotizar mi plan</a></li>
-        <li><a href="./index.html#pricing">Pricing</a></li>
+        <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
         <li><a href="./index.html#demo">Pedir demo</a></li>
         <li><a href="mailto:jc@roombeast.com">Contacto</a></li>
       </ul>
@@ -74,8 +77,6 @@ FOOTER = '''<!-- ===== FOOTER ===== -->
       <h5>Empresa</h5>
       <ul>
         <li><a href="./index.html">Home</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Términos</a></li>
         <li><a href="/privacidad">Privacidad</a></li>
       </ul>
     </div>
@@ -87,7 +88,7 @@ FOOTER = '''<!-- ===== FOOTER ===== -->
 </footer>
 
 <!-- WhatsApp floating -->
-<a href="https://wa.me/56988887777" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+<a href="https://wa.me/56936784091" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
@@ -206,7 +207,7 @@ agencia_body = '''
           <li>Tarifas mayoristas pre-negociadas al instante</li>
           <li>Margen configurable por agente o cliente</li>
           <li>Re-cotización en 1 click</li>
-          <li>Una factura mensual consolidada</li>
+          <li>Facturación electrónica por reserva</li>
         </ul>
       </div>
     </div>
@@ -227,7 +228,7 @@ agencia_body = '''
       <div class="feat reveal"><div class="feat__icon">📊</div><h4>Dashboards de pickup</h4><p>Producción por agente, conversión por origen, margen por destino. Cohortes de retención de cliente.</p></div>
       <div class="feat reveal"><div class="feat__icon">🔄</div><h4>CRM sync</h4><p>Webhooks a HubSpot/Salesforce. Cada cotización, reserva y cancelación llega a tu pipeline en tiempo real.</p></div>
       <div class="feat reveal"><div class="feat__icon">📄</div><h4>Cotizaciones brandeadas</h4><p>PDF con logo, contactos y branding de tu agencia. Personalizable por mercado.</p></div>
-      <div class="feat reveal"><div class="feat__icon">💳</div><h4>Facturación consolidada</h4><p>Una factura mensual por toda la operación. XML/PDF listo para tu ERP. Reconciliación automática.</p></div>
+      <div class="feat reveal"><div class="feat__icon">💳</div><h4>Facturación electrónica</h4><p>Factura por reserva con desglose por hotel. XML/PDF listo para tu ERP. Reconciliación automática.</p></div>
     </div>
   </div>
 </section>
@@ -250,7 +251,7 @@ agencia_body = '''
     </div>
     <div class="faq__list">
       <div class="faq__item reveal"><button class="faq__q"><span>¿Puedo importar mi base de hoteles preferidos?</span><span>+</span></button><div class="faq__a">Sí. Importas CSV con tus hoteles preferidos y RoomBeast los muestra primero en las búsquedas. También configurás tarifas custom que negociaste por fuera.</div></div>
-      <div class="faq__item reveal"><button class="faq__q"><span>¿Cómo manejan la facturación?</span><span>+</span></button><div class="faq__a">Una factura mensual consolidada por toda la operación, con desglose por reserva y por hotel. XML válido para tu ERP. Sin tener que reconciliar 50 facturas distintas al cierre del mes.</div></div>
+      <div class="faq__item reveal"><button class="faq__q"><span>¿Cómo manejan la facturación?</span><span>+</span></button><div class="faq__a">Facturación electrónica por reserva, con desglose por hotel y XML/PDF válido para tu ERP. Sin perseguir la factura de cada hotel por separado.</div></div>
       <div class="faq__item reveal"><button class="faq__q"><span>¿Mi agencia es muy chica/grande para RoomBeast?</span><span>+</span></button><div class="faq__a">Tenemos clientes desde 2 hasta 80+ agentes. El plan Starter está pensado para agencias chicas y el Enterprise para operaciones grandes con API. El cotizador te dice cuál te queda.</div></div>
       <div class="faq__item reveal"><button class="faq__q"><span>¿Tengo que firmar exclusividad con RoomBeast?</span><span>+</span></button><div class="faq__a">No. Podés seguir usando channel managers o PMS, otros mayoristas o reservar directo en paralelo. La idea es que RoomBeast sea tu canal principal porque te conviene, no porque te obligamos.</div></div>
     </div>
@@ -285,7 +286,7 @@ hotel_body = '''
     <p class="hero__trust">Onboarding gratuito · Sin exclusividad · Pagos a 30 días</p>
     <div class="hero__stats">
       <div class="stat"><div class="stat__num">1.5M+</div><div class="stat__label">Reservas procesadas</div></div>
-      <div class="stat"><div class="stat__num">20+</div><div class="stat__label">Países en la red</div></div>
+      <div class="stat"><div class="stat__num">4</div><div class="stat__label">Países: CL, CO, PE y AR</div></div>
       <div class="stat"><div class="stat__num">0%</div><div class="stat__label">Comisión al hotel</div></div>
       <div class="stat"><div class="stat__num">$0</div><div class="stat__label">Setup fee</div></div>
     </div>
@@ -397,7 +398,7 @@ empresa_body = '''
   <div class="hero__inner">
     <div class="hero__badge"><span class="dot"></span><span>Para empresas con corporate travel</span></div>
     <h1>Tu política de viaje, <span class="grad">codificada en una plataforma.</span> Una sola factura.</h1>
-    <p class="hero__sub">RoomBeast es la tecnología que tu empresa necesita: políticas configurables, tarifas mayoristas pre-negociadas, autorización por flujo y factura única mensual a finanzas. Visibilidad total del gasto en viajes.</p>
+    <p class="hero__sub">RoomBeast es la tecnología que tu empresa necesita: políticas configurables, tarifas mayoristas pre-negociadas, autorización por flujo y facturación electrónica lista para finanzas. Visibilidad total del gasto en viajes.</p>
     <div class="hero__ctas">
       <a href="#contacto" class="btn btn--primary btn--lg">Pedir cotización corporate<span>→</span></a>
       <a href="./index.html#demo" class="btn btn--outline btn--lg">Quiero una demo</a>
@@ -405,7 +406,7 @@ empresa_body = '''
     <p class="hero__trust">Setup en una semana · Sin minimum spend · Onboarding incluido</p>
     <div class="hero__stats">
       <div class="stat"><div class="stat__num">15-25%</div><div class="stat__label">Ahorro promedio en hoteles</div></div>
-      <div class="stat"><div class="stat__num">1</div><div class="stat__label">Factura mensual única</div></div>
+      <div class="stat"><div class="stat__num">$0</div><div class="stat__label">Acceso al marketplace</div></div>
       <div class="stat"><div class="stat__num">100%</div><div class="stat__label">Compliance con tu política</div></div>
       <div class="stat"><div class="stat__num">∞</div><div class="stat__label">Viajeros incluidos</div></div>
     </div>
@@ -439,7 +440,7 @@ empresa_body = '''
           <li>Tus viajeros reservan dentro de la plataforma</li>
           <li>Política codificada: límites, ciudades, autorización</li>
           <li>Tarifas mayoristas pre-negociadas (15-25% menos)</li>
-          <li>Una factura mensual consolidada a finanzas</li>
+          <li>Facturación electrónica por reserva para finanzas</li>
           <li>Dashboard de gasto por área, viajero y proyecto</li>
         </ul>
       </div>
@@ -458,9 +459,9 @@ empresa_body = '''
       <div class="feat reveal"><div class="feat__icon">📋</div><h4>Policy engine</h4><p>Límite máximo por noche según ciudad, categoría de hotel preferida, antelación mínima, ventana de reserva. Todo configurable.</p></div>
       <div class="feat reveal"><div class="feat__icon">✅</div><h4>Flujos de aprobación</h4><p>Reservas fuera de política requieren aprobación de líder o finanzas. Slack/Teams notification incluido.</p></div>
       <div class="feat reveal"><div class="feat__icon">👥</div><h4>RBAC granular</h4><p>Roles: traveler, manager, finance, admin. Cada uno ve y hace lo que corresponde. SSO con tu IdP.</p></div>
-      <div class="feat reveal"><div class="feat__icon">🧾</div><h4>Factura única mensual</h4><p>Una factura por mes con desglose por área, proyecto y viajero. XML/PDF listo para tu ERP.</p></div>
+      <div class="feat reveal"><div class="feat__icon">🧾</div><h4>Facturación electrónica</h4><p>Factura por reserva con desglose por área, proyecto y viajero. XML/PDF listo para tu ERP.</p></div>
       <div class="feat reveal"><div class="feat__icon">📊</div><h4>Spend analytics</h4><p>Gasto por destino, por área, por persona. Comparativo año-contra-año. Detección de outliers automática.</p></div>
-      <div class="feat reveal"><div class="feat__icon">🌎</div><h4>Cobertura global</h4><p>12,000+ hoteles en LATAM + outbound USA/Europa/Asia para viajes internacionales corporate.</p></div>
+      <div class="feat reveal"><div class="feat__icon">🌎</div><h4>Cobertura regional</h4><p>12,000+ hoteles con tarifa B2B en Chile, Colombia, Perú y Argentina.</p></div>
     </div>
   </div>
 </section>
@@ -536,7 +537,7 @@ integraciones_body = '''
     <div class="features">
       <div class="feat reveal"><div class="feat__icon">🛒</div><h4>Tecnologías corporate</h4><p>Sumá inventario hotelero pre-negociado a tu producto de corporate travel sin negociar con cada cadena.</p></div>
       <div class="feat reveal"><div class="feat__icon">📅</div><h4>CRMs y booking engines</h4><p>Embebé búsqueda y reserva de hoteles directo en tu producto. Tu UX, nuestro motor de pricing.</p></div>
-      <div class="feat reveal"><div class="feat__icon">🏨</div><h4>Channel managers</h4><p>Conectá tus hoteles a una red B2B con 3,000+ agencias activas. Onboarding técnico desde tu lado.</p></div>
+      <div class="feat reveal"><div class="feat__icon">🏨</div><h4>Channel managers</h4><p>Conectá tus hoteles a la red B2B de agencias y empresas de RoomBeast. Onboarding técnico desde tu lado.</p></div>
       <div class="feat reveal"><div class="feat__icon">📊</div><h4>Consultoras travel</h4><p>Si gestionás programa de viaje de clientes corporate, conectá RoomBeast como tu motor de bookings.</p></div>
       <div class="feat reveal"><div class="feat__icon">🌐</div><h4>OTAs nicho</h4><p>Si tenés una OTA vertical (eventos, deportes, congresos), conectá nuestra red hotelera B2B.</p></div>
       <div class="feat reveal"><div class="feat__icon">🤝</div><h4>Affiliates y resellers</h4><p>Vendé bajo tu marca con white-label. Comisión transparente. Soporte L2 incluido.</p></div>
@@ -636,7 +637,7 @@ pages = {
     ),
     'soy-empresa.html': page(
         'RoomBeast para empresas — tecnología corporate con tu política codificada',
-        'Tu política de viajes ejecutable en una plataforma. Tarifas mayoristas, autorización por flujo, factura única.',
+        'Tu política de viajes ejecutable en una plataforma. Tarifas mayoristas, autorización por flujo y acceso sin costo al marketplace.',
         empresa_body
     ),
     'integraciones.html': page(

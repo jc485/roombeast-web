@@ -550,6 +550,29 @@
   }
   .wa-float:hover { transform: scale(1.08); }
   .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ===== MARKETPLACE vs SAAS (27-nov-2026) ===== */
+  .nav__links a { white-space: nowrap; }
+  .nav__logo { flex-shrink: 0; }
+  @media (max-width: 1320px) { .nav__links { gap: 2px; } .nav__links a { padding: 10px 11px; font-size: 14px; } }
+  @media (max-width: 1120px) and (min-width: 901px) { .nav__cta .btn--ghost { display: none; } .nav__links a { padding: 8px 8px; } }
+  @media (max-width: 1000px) and (min-width: 901px) { .nav__links a { font-size: 13px; padding: 8px 5px; } .nav__logo img { height: 36px; } }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1040px; margin: 0 auto; }
+  .mode { position: relative; padding: 36px 32px; border-radius: var(--radius); border: 1px solid var(--border); background: white; display: flex; flex-direction: column; }
+  .mode--free { border-color: rgba(246,133,36,0.35); box-shadow: var(--shadow-md); }
+  .mode__tag { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: var(--bg-soft); color: var(--text-soft); margin-bottom: 16px; }
+  .mode--free .mode__tag { background: var(--brand-grad); color: white; }
+  .mode h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .mode__price { font-size: 17px; font-weight: 700; color: var(--brand-red); margin-bottom: 12px; }
+  .mode__desc { font-size: 15px; color: var(--text-soft); line-height: 1.5; margin-bottom: 18px; }
+  .mode ul { list-style: none; margin-bottom: 24px; flex-grow: 1; }
+  .mode li { position: relative; padding: 8px 0 8px 28px; font-size: 15px; color: var(--text-soft); line-height: 1.45; border-top: 1px solid var(--border); }
+  .mode li:first-child { border-top: none; }
+  .mode li::before { content: '✓'; position: absolute; left: 0; top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-grad); color: white; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .mode .btn { align-self: flex-start; }
+  .mp-banner { max-width: 980px; margin: 0 auto 40px; padding: 18px 24px; border-radius: var(--radius); background: var(--brand-grad-soft); border: 1px solid rgba(246,133,36,0.25); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 15px; color: var(--text); }
+  .mp-banner a { font-weight: 700; color: var(--brand-red); text-decoration: none; white-space: nowrap; }
+  @media (max-width: 900px) { .modes { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -564,7 +587,8 @@
       <li><a href="./soy-hotel.html">Hoteles</a></li>
       <li><a href="./soy-empresa.html">Empresas</a></li>
       <li><a href="./integraciones.html">Integraciones</a></li>
-      <li><a href="./index.html#pricing">Pricing</a></li>
+      <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
     </ul>
     <div class="nav__cta">
       <a href="#contacto" class="btn btn--ghost">Hablar con ventas</a>
@@ -582,7 +606,8 @@
     <li><a href="./soy-hotel.html">Hoteles</a></li>
     <li><a href="./soy-empresa.html">Empresas</a></li>
     <li><a href="./integraciones.html">Integraciones</a></li>
-    <li><a href="./index.html#pricing">Pricing</a></li>
+    <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
     <li><a href="#contacto">Hablar con ventas</a></li>
   </ul>
   <a href="https://cotizador.roombeast.com" class="btn btn--primary btn--lg">Cotizar mi plan →</a>
@@ -596,15 +621,15 @@
     <h1>Reemplaza Excel, mail y planillas por <span class="grad">una plataforma</span> de reservas moderna.</h1>
     <p class="hero__sub">RoomBeast es el sistema que tu agencia debería tener: catálogo de 12,000+ hoteles, margen configurable por agente, dashboards de pickup en vivo y API para integrar con tu CRM.</p>
     <div class="hero__ctas">
-      <a href="https://cotizador.roombeast.com" class="btn btn--primary btn--lg">Cotizar mi plan en 30 segundos<span>→</span></a>
-      <a href="#contacto" class="btn btn--outline btn--lg">Quiero una demo</a>
+      <a href="./marketplace.html" class="btn btn--primary btn--lg">Acceso gratis al marketplace<span>→</span></a>
+      <a href="https://cotizador.roombeast.com" class="btn btn--outline btn--lg">Cotizar plan SaaS</a>
     </div>
-    <p class="hero__trust">Setup en menos de 24h · Sin tarjeta · Multi-usuario incluido</p>
+    <p class="hero__trust">Marketplace: sin costo de acceso ni mensualidad · SaaS: setup en menos de 24h, sin tarjeta</p>
     <div class="hero__stats">
       <div class="stat"><div class="stat__num">80%</div><div class="stat__label">Menos tiempo en operación</div></div>
       <div class="stat"><div class="stat__num">70%</div><div class="stat__label">Menos tiempo manual</div></div>
       <div class="stat"><div class="stat__num">30s</div><div class="stat__label">Cotización end-to-end</div></div>
-      <div class="stat"><div class="stat__num">∞</div><div class="stat__label">Usuarios ilimitados</div></div>
+      <div class="stat"><div class="stat__num">$0</div><div class="stat__label">Acceso al marketplace</div></div>
     </div>
   </div>
 </section>
@@ -637,7 +662,7 @@
           <li>Tarifas mayoristas pre-negociadas al instante</li>
           <li>Margen configurable por agente o cliente</li>
           <li>Re-cotización en 1 click</li>
-          <li>Una factura mensual consolidada</li>
+          <li>Facturación electrónica por reserva</li>
         </ul>
       </div>
     </div>
@@ -658,7 +683,7 @@
       <div class="feat reveal"><div class="feat__icon">📊</div><h4>Dashboards de pickup</h4><p>Producción por agente, conversión por origen, margen por destino. Cohortes de retención de cliente.</p></div>
       <div class="feat reveal"><div class="feat__icon">🔄</div><h4>CRM sync</h4><p>Webhooks a HubSpot/Salesforce. Cada cotización, reserva y cancelación llega a tu pipeline en tiempo real.</p></div>
       <div class="feat reveal"><div class="feat__icon">📄</div><h4>Cotizaciones brandeadas</h4><p>PDF con logo, contactos y branding de tu agencia. Personalizable por mercado.</p></div>
-      <div class="feat reveal"><div class="feat__icon">💳</div><h4>Facturación consolidada</h4><p>Una factura mensual por toda la operación. XML/PDF listo para tu ERP. Reconciliación automática.</p></div>
+      <div class="feat reveal"><div class="feat__icon">💳</div><h4>Facturación electrónica</h4><p>Factura por reserva con desglose por hotel. XML/PDF listo para tu ERP. Reconciliación automática.</p></div>
     </div>
   </div>
 </section>
@@ -681,8 +706,8 @@
     </div>
     <div class="faq__list">
       <div class="faq__item reveal"><button class="faq__q"><span>¿Puedo importar mi base de hoteles preferidos?</span><span>+</span></button><div class="faq__a">Sí. Importas CSV con tus hoteles preferidos y RoomBeast los muestra primero en las búsquedas. También configuras tarifas custom que negociaste por fuera.</div></div>
-      <div class="faq__item reveal"><button class="faq__q"><span>¿Cómo manejan la facturación?</span><span>+</span></button><div class="faq__a">Una factura mensual consolidada por toda la operación, con desglose por reserva y por hotel. XML válido para tu ERP. Sin tener que reconciliar 50 facturas distintas al cierre del mes.</div></div>
-      <div class="faq__item reveal"><button class="faq__q"><span>¿Mi agencia es muy chica/grande para RoomBeast?</span><span>+</span></button><div class="faq__a">Tenemos clientes desde 2 hasta 80+ agentes. El plan Starter está pensado para agencias chicas y el Enterprise para operaciones grandes con API. El cotizador te dice cuál te queda.</div></div>
+      <div class="faq__item reveal"><button class="faq__q"><span>¿Cómo manejan la facturación?</span><span>+</span></button><div class="faq__a">Facturación electrónica por reserva, con desglose por hotel y XML/PDF válido para tu ERP. Sin perseguir la factura de cada hotel por separado.</div></div>
+      <div class="faq__item reveal"><button class="faq__q"><span>¿Mi agencia es muy chica/grande para RoomBeast?</span><span>+</span></button><div class="faq__a">Tenemos clientes desde 2 hasta 80+ agentes. Si solo quieres reservar, el marketplace no tiene costo de acceso. Si quieres tu propia plataforma, el plan SaaS Starter está pensado para agencias chicas y el Enterprise para operaciones grandes con API; el cotizador te dice cuál te queda.</div></div>
       <div class="faq__item reveal"><button class="faq__q"><span>¿Tengo que firmar exclusividad con RoomBeast?</span><span>+</span></button><div class="faq__a">No. Puedes seguir usando channel managers o PMS, otros mayoristas o reservar directo en paralelo. La idea es que RoomBeast sea tu canal principal porque te conviene, no porque te obligamos.</div></div>
     </div>
   </div>
@@ -717,7 +742,7 @@
   <div class="footer__inner">
     <div class="footer__brand">
       <img src="./assets/img/Logo RoomBeast Chile.png" alt="RoomBeast" />
-      <p>La plataforma B2B hotelera de LATAM. Infraestructura técnica para cotizar, reservar y facturar 12,000+ hoteles desde un solo lugar.</p>
+      <p>Marketplace B2B hotelero con acceso sin costo y SaaS para agencias, empresas y mayoristas. 12,000+ hoteles en Chile, Colombia, Perú y Argentina.</p>
     </div>
     <div>
       <h5>Producto</h5>
@@ -732,7 +757,8 @@
       <h5>Acción</h5>
       <ul>
         <li><a href="https://cotizador.roombeast.com">Cotizar mi plan</a></li>
-        <li><a href="./index.html#pricing">Pricing</a></li>
+        <li><a href="./index.html#pricing">SaaS Pricing</a></li>
+      <li><a href="./marketplace.html">Marketplace</a></li>
         <li><a href="#contacto">Pedir demo</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
@@ -741,8 +767,6 @@
       <h5>Empresa</h5>
       <ul>
         <li><a href="./index.html">Home</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Términos</a></li>
         <li><a href="/privacidad">Privacidad</a></li>
       </ul>
     </div>
